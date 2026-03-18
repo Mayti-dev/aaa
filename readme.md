@@ -1,63 +1,108 @@
-# Calculadora em Python
+# 🧮 Calculadora com Histórico em Python
 
-Este projeto é uma calculadora simples desenvolvida em **Python** como parte de uma atividade acadêmica.
+Este projeto é uma calculadora interativa feita em Python que permite realizar diversas operações matemáticas e manter um histórico das contas realizadas.
 
-## 📌 Descrição
+---
 
-A calculadora solicita ao usuário dois números e um operador matemático.
-Após inserir os valores, o programa calcula e mostra o resultado da operação.
+## 🚀 Funcionalidades
 
-Além disso, o programa mantém um **histórico das operações realizadas**, armazenando cada cálculo em uma lista.
+- ➕ Soma
+- ➖ Subtração
+- ✖️ Multiplicação
+- ➗ Divisão
+- 🟰 Módulo (%)
+- 🔢 Quadrado (q)
+- 📐 Raiz quadrada (r)
+- 🧹 Limpar cálculo (c)
+- ❌ Sair do programa (sair)
+- 📜 Histórico de operações
 
-A aplicação continua executando em um loop, permitindo realizar várias operações consecutivas.
+---
 
-## ⚙️ Funcionalidades
+## 📌 Como funciona
 
-* Entrada de dois números pelo usuário
-* Seleção de operador matemático
-* Operações disponíveis:
+1. O usuário digita o primeiro número.
+2. Escolhe uma operação.
+3. Dependendo da operação:
+   - Pode ser necessário digitar um segundo número.
+   - Ou a operação é feita diretamente (como raiz ou quadrado).
+4. O resultado é exibido.
+5. A operação é salva no histórico.
+6. O histórico completo é mostrado na tela.
 
-  * Soma (`+`)
-  * Subtração (`-`)
-  * Multiplicação (`*`)
-  * Divisão (`/`)
-* Exibição do resultado da operação
-* Armazenamento do histórico das operações
-* Exibição do histórico após cada cálculo
-* Validação de operador inválido
+---
 
-## 🧠 Conceitos de Python utilizados
+## 🧠 Operadores disponíveis
 
-Este projeto utiliza alguns conceitos básicos de programação em Python:
+| Operador | Função |
+|----------|--------|
+| `+` | Soma |
+| `-` | Subtração |
+| `*` | Multiplicação |
+| `/` | Divisão |
+| `%` | Resto da divisão |
+| `q` | Elevar ao quadrado |
+| `r` | Raiz quadrada |
+| `c` | Limpar calculadora |
+| `sair` | Encerrar programa |
 
-* Listas (`list`)
-* Estrutura de repetição (`while`)
-* Estruturas condicionais (`if`, `elif`, `else`)
-* Entrada de dados (`input`)
-* Conversão de tipos (`float`)
-* Laço de repetição (`for`)
-* Manipulação de listas (`append`)
+---
 
-## 📂 Estrutura do projeto
+## 💻 Código
 
-```
-calculadora/
- ├── calculadora.py
- └── README.md
-```
+```python
+historico = []
+resultado_atual = None  
 
-## ▶️ Como executar o programa
+while True:
+    if resultado_atual is None:
 
-1. Instale o Python em seu computador
-2. Abra o terminal na pasta do projeto
-3. Execute o comando:
+        resultado_atual= float(input("digite o primeiro numero"))
+        
+    print("resultado_atual:",resultado_atual)
+    operador = input("Digite a operação (+, -, *, /, q, r, %, c ou sair): ")
 
-```
-python calculadora.py
-```
+    if operador  == "sair":
+        break
+    elif operador == "c":
+        resultado_atual = None
+        print("Calculadora limpa")
+        continue
+    elif operador == "q":
+        resultado_anterior = resultado_atual
+        resultado_atual = resultado_atual ** 2
+        print("resultado:", resultado_atual)
+        operacao = f"{resultado_anterior}² = {resultado_atual}"
+        historico.append(operacao)
 
-4. Digite os números e o operador quando solicitado.
+    elif operador == "r":
+        resultado_anterior = resultado_atual
+        resultado_atual = resultado_atual **0.5 
+        print("Resultado:", resultado_atual)
 
-## 👨‍💻 Autor
+        operacao = f"√{resultado_anterior} = {resultado_atual}"
+        historico.append(operacao)   
 
-Projeto desenvolvido como atividade de aprendizado em **Python**.
+    elif operador in ["+", "-", "*", "/", "%"]:
+        num2 = float(input("Digite o segundo numero: "))
+        resultado_anterior = resultado_atual
+
+    if operador == "+":
+        resultado_atual = resultado_atual + num2
+    elif operador == "-":
+        resultado_atual = resultado_atual - num2
+    elif operador == "*":
+        resultado_atual = resultado_atual * num2
+    elif operador == "/":
+        resultado_atual = resultado_atual / num2
+    else:
+      print("Operador inválido")
+      continue
+
+    print("Resultado:", resultado_atual)
+
+    operacao = f"{resultado_anterior} {operador} {num2} = {resultado_atual}"
+    historico.append(operacao)
+
+    for item in historico:
+        print(item)
