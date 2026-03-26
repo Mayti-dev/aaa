@@ -1,108 +1,133 @@
-# 🧮 Calculadora com Histórico em Python
+# 🧮 Calculadora Python com Histórico e Conversões Numéricas
 
-Este projeto é uma calculadora interativa feita em Python que permite realizar diversas operações matemáticas e manter um histórico das contas realizadas.
+Este projeto é uma calculadora em Python dividida em dois arquivos:
 
----
+* `main.py` → controla o funcionamento principal do programa
+* `cal.py` → contém funções matemáticas e conversões numéricas
 
-## 🚀 Funcionalidades
+O sistema permite realizar operações matemáticas básicas, operações especiais e conversões entre bases numéricas.  
 
-- ➕ Soma
-- ➖ Subtração
-- ✖️ Multiplicação
-- ➗ Divisão
-- 🟰 Módulo (%)
-- 🔢 Quadrado (q)
-- 📐 Raiz quadrada (r)
-- 🧹 Limpar cálculo (c)
-- ❌ Sair do programa (sair)
-- 📜 Histórico de operações
+# 🚀 Funcionalidades
 
----
+## Operações matemáticas
 
-## 📌 Como funciona
+* Soma (`+`)
+* Subtração (`-`)
+* Multiplicação (`*`)
+* Divisão (`/`)
+* Porcentagem (`%`)
+* Quadrado (`q`)
+* Raiz quadrada (`r`)
 
-1. O usuário digita o primeiro número.
-2. Escolhe uma operação.
-3. Dependendo da operação:
-   - Pode ser necessário digitar um segundo número.
-   - Ou a operação é feita diretamente (como raiz ou quadrado).
-4. O resultado é exibido.
-5. A operação é salva no histórico.
-6. O histórico completo é mostrado na tela.
+## Conversões numéricas (`conv`)
 
----
+* Decimal para Binário (`db`)
+* Binário para Decimal (`bd`)
+* Decimal para Octal (`do`)
+* Octal para Decimal (`od`)
+* Decimal para Hexadecimal (`dh`)
+* Hexadecimal para Decimal (`hd`)
+* Hexadecimal para Binário (`hb`)
+* Binário para Hexadecimal (`bh`)
+* Hexadecimal para Octal (`ho`)
+* Octal para Hexadecimal (`oh`)
 
-## 🧠 Operadores disponíveis
+## Outras opções
 
-| Operador | Função |
-|----------|--------|
-| `+` | Soma |
-| `-` | Subtração |
-| `*` | Multiplicação |
-| `/` | Divisão |
-| `%` | Resto da divisão |
-| `q` | Elevar ao quadrado |
-| `r` | Raiz quadrada |
-| `c` | Limpar calculadora |
-| `sair` | Encerrar programa |
+* Limpar cálculo (`c`)
+* Sair do programa (`sair`)
 
----
+# 📂 Estrutura do Projeto
 
-## 💻 Código
+## main.py
 
-```python
-historico = []
-resultado_atual = None  
+Responsável por:
 
-while True:
-    if resultado_atual is None:
+* Ler os dados digitados pelo usuário
+* Escolher a operação
+* Exibir o resultado
+* Salvar histórico
 
-        resultado_atual= float(input("digite o primeiro numero"))
-        
-    print("resultado_atual:",resultado_atual)
-    operador = input("Digite a operação (+, -, *, /, q, r, %, c ou sair): ")
+## cal.py
 
-    if operador  == "sair":
-        break
-    elif operador == "c":
-        resultado_atual = None
-        print("Calculadora limpa")
-        continue
-    elif operador == "q":
-        resultado_anterior = resultado_atual
-        resultado_atual = resultado_atual ** 2
-        print("resultado:", resultado_atual)
-        operacao = f"{resultado_anterior}² = {resultado_atual}"
-        historico.append(operacao)
+Contém funções matemáticas:
 
-    elif operador == "r":
-        resultado_anterior = resultado_atual
-        resultado_atual = resultado_atual **0.5 
-        print("Resultado:", resultado_atual)
+* `somar(a, b)`
+* `subtrair(a, b)`
+* `multiplicar(a, b)`
+* `dividir(a, b)`
+* `porcentagem(a, b)`
+* `quadrado(a)`
+* `raiz(a)`
 
-        operacao = f"√{resultado_anterior} = {resultado_atual}"
-        historico.append(operacao)   
+E funções de conversão:
 
-    elif operador in ["+", "-", "*", "/", "%"]:
-        num2 = float(input("Digite o segundo numero: "))
-        resultado_anterior = resultado_atual
+* `decimal_binario(n)`
+* `binario_decimal(n)`
+* `decimal_octal(n)`
+* `octal_decimal(n)`
+* `decimal_hexadecimal(n)`
+* `hexadecimal_decimal(n)` 
 
-    if operador == "+":
-        resultado_atual = resultado_atual + num2
-    elif operador == "-":
-        resultado_atual = resultado_atual - num2
-    elif operador == "*":
-        resultado_atual = resultado_atual * num2
-    elif operador == "/":
-        resultado_atual = resultado_atual / num2
-    else:
-      print("Operador inválido")
-      continue
+# ▶️ Como executar
 
-    print("Resultado:", resultado_atual)
+Certifique-se de que os dois arquivos estejam na mesma pasta.
 
-    operacao = f"{resultado_anterior} {operador} {num2} = {resultado_atual}"
-    historico.append(operacao)
+Execute:
 
-    for item in historico:
-        print(item)
+```bash
+python main.py
+```
+
+# 💻 Exemplo de uso
+
+## Operação matemática
+
+```text
+Digite o primeiro numero: 10
+Digite a operação (+, -, *, /, q, r, %, conv, c ou sair): +
+Digite o segundo numero: 5
+Resultado: 15
+```
+
+## Conversão numérica
+
+```text
+Digite a operação: conv
+Digite (db, bd, do, od, dh, hd, hb, bh, ho, oh): db
+Decimal: 10
+Resultado: 1010
+```
+
+# 📜 Histórico
+
+O programa salva todas as operações realizadas.
+
+Exemplo:
+
+```text
+[10, '+', 5, 15]
+['db', 10, '1010']
+```
+
+# 🧠 Conceitos usados no projeto
+
+* `while`
+* `if / elif / else`
+* `def`
+* `import`
+* listas
+* histórico de operações
+* conversão entre bases numéricas
+
+# 🔧 Melhorias futuras
+
+* Tratar divisão por zero
+* Melhorar visual do histórico
+* Criar menu numérico
+* Salvar histórico em arquivo
+
+# 👨‍💻 Autor
+
+Projeto desenvolvido para prática de lógica de programação em Python 🚀
+
